@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我给自己的公众号装了一条流水线</title>
+</head>
+<body style="max-width:640px; margin:0 auto; padding:24px 20px 60px; background-color:#FFFFFF; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;">
+<p style="font-size:24px; font-weight:bold; line-height:1.45; color:#1F2933; margin:0 0 10px 0; text-align:left;">我给自己的公众号装了一条流水线</p>
+<p style="font-size:13px; color:#8A9199; line-height:1.8; margin:0 0 18px 0;">刘衡慧 · 2026-12-01</p>
+<p style="background-color:#FFF3EE; border-left:3px solid #E4572E; padding:14px 16px; margin:0 0 22px 0; font-size:15px; line-height:1.8; color:#3B424B;"><span style="font-weight:bold; color:#E4572E;">摘要　</span>写完一篇长文，排版要四十分钟，粘进公众号还全乱了——这件事我忍了很久。这次我用一个技能把"排版"彻底外包了出去，一条命令，Markdown 直接变成能贴的公众号排版。</p>
+<p style="background-color:#FAFAFA; border:1px solid #ECECEC; padding:14px 16px; margin:0 0 24px 0;"><span style="font-size:14px; font-weight:bold; color:#E4572E; margin:0 0 8px 0; letter-spacing:0.05em;">本文目录</span><br/><span style="font-size:14px; line-height:2; color:#3B424B; margin:0;">01　排版这件小事，其实全是被规则坑的</span><br/><span style="font-size:14px; line-height:2; color:#3B424B; margin:0;">02　我做的这条流水线长什么样</span><br/><span style="font-size:14px; line-height:2; color:#3B424B; margin:0;">03　我最常用的四个能力</span><br/><span style="font-size:14px; line-height:2; color:#3B424B; margin:0;">04　踩过的坑，比做出来的功能更值钱</span><br/><span style="font-size:14px; line-height:2; color:#3B424B; margin:0;">05　别人能不能直接用</span><br/><span style="font-size:14px; line-height:2; color:#3B424B; margin:0;">06　最后说点真心话</span></p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">写公众号最痛苦的环节，从来不是写。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">是写完之后的排版。一篇两千字的稿子，我要在编辑器里手动调标题、加粗、分行、插图，前后折腾四十分钟；等我终于觉得差不多了，把预览发到手机上，发现行距全塌了，代码块挤成一团，小标题还莫名其妙变回了正文。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">更离谱的是，同样的事下周还要再做一遍，一个字都省不下来。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">所以我这次干脆不修排版了，我去修"排版这件事本身"。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#D94F2B; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #E4572E;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">01</span>排版这件小事，其实全是被规则坑的</h2>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">公众号编辑器不是一个正常的编辑器。它有自己一套很严的规则，你不按它来，它就静默地把你的格式吃掉。</p>
+<table style="border-collapse:collapse; width:100%; margin:18px 0; font-size:14px;">
+
+<tr>
+<th style="background-color:#FFF3EE; color:#1F2933; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">你写的</th>
+<th style="background-color:#FFF3EE; color:#1F2933; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">公众号的反应</th>
+</tr>
+
+
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;style&gt;</span> 标签 / 外链 CSS</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">直接删掉，样式全丢</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">class="xxx"</span></td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">删掉，等同于没写</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;h1&gt;</span> 一级标题</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">不允许，自动降级</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;div&gt;</span> 容器</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">不允许，得换成 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;p&gt;</span></td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;script&gt;</span> / <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;iframe&gt;</span></td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">一律清空</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">外链图片</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">粘贴后图裂，要重新上传素材库</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">SVG 图形</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">保存即消失，只有 PNG 活得下来</td>
+</tr>
+
+</table>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">看清楚这张表你就明白了：<span style="font-weight:bold; color:#D94F2B;">公众号只认"每个标签自己带着 inline style"这一种写法</span>。它不要全局样式表，不要类名，不要任何间接引用。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">这恰恰是机器最擅长、人最不擅长的事——规则死板、重复度高、错一次就白干。既然如此，就不该由我来做。</p>
+<p style="background-color:#EEF3FF; border-left:3px solid #2F6FED; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#2F6FED; font-size:15px;">📘 一句话结论</span><br/>排版不该是写作流程里的一环，它应该是一个独立的、可复用的转换步骤：内容归内容，样式归样式。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#D94F2B; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #E4572E;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">02</span>我做的这条流水线长什么样</h2>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">我用一个技能把整条链路串了起来：把 Markdown 或 Word 丢进去，它吐出可以直接 Ctrl+A、Ctrl+C 贴进公众号编辑器的 HTML。</p>
+<table style="border-collapse:collapse; width:100%; margin:18px 0; font-size:14px;">
+
+<tr>
+<th style="background-color:#FFF3EE; color:#1F2933; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">环节</th>
+<th style="background-color:#FFF3EE; color:#1F2933; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">输入</th>
+<th style="background-color:#FFF3EE; color:#1F2933; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">处理</th>
+<th style="background-color:#FFF3EE; color:#1F2933; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">输出</th>
+</tr>
+
+
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">读取</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.md</span> / <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.docx</span></td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">解析标题、段落、表格、代码块</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">结构化内容</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">清洗</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">原始 HTML</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">删禁用标签、h1 降级、div 换 p、去 class</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">合规结构</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">排版</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">合规结构</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">套主题配色、inline CSS、中文排版规则</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">带样式的 HTML</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">增强</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">—</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">自动目录、摘要框、callout、页脚版权</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">完整文章</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">自检</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">成品 HTML</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">检查禁用标签、缺失 style、图片宽度</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#3B424B; line-height:1.7;">检查报告</td>
+</tr>
+
+</table>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">整个过程对我而言只有一条命令：</p>
+<p style="background-color:#F7F3F0; color:#333333; font-size:13.5px; line-height:1.75; padding:14px 16px; margin:16px 0; border-radius:4px; overflow-x:auto; font-family:Menlo,Consolas,monospace;">python scripts/wechat_publish.py 文章.md --theme sunrise --formats html,zhihu,text</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">跑完会得到三个文件：公众号 HTML、知乎 Markdown、纯文本版。同一篇内容，三个地方都能发，不用再手动改一遍格式。</p>
+<p style="background-color:#ECFAF1; border-left:3px solid #1B9A59; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#1B9A59; font-size:15px;">🔧 换风格只要改一个词</span><br/>主题是参数，不是改代码。--theme sunrise 是暖橙、ink 是墨绿长文风、blossom 是樱粉、minimal 是极简黑白。同一篇稿子，四种气质，改一个词就换完。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#D94F2B; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #E4572E;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">03</span>我最常用的四个能力</h2>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">第一，自动目录。</span> 长文最怕读者滑到一半就跑了。技能会扫描所有二级标题，自动生成带序号的目录块，放在摘要下面。我不需要记着"这里要加个目录"，它自己会长出来。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">第二，callout 高亮框。</span> 这是公众号最好用的排版元素，也是最难手写的一个——要背景色、左边框、圆角、内边距，还得保证每个 span 都带 style。现在我只要在 Markdown 里写：</p>
+<p style="background-color:#F7F3F0; color:#333333; font-size:13.5px; line-height:1.75; padding:14px 16px; margin:16px 0; border-radius:4px; overflow-x:auto; font-family:Menlo,Consolas,monospace;">&gt; [!WARN] 注意&gt; 外链图片粘贴后会裂，记得提前上传素材库。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">出来就是一个带颜色的提示框，图标和配色都自动配好。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">第三，中文排版自动修正。</span> 中英文之间补空格（<span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">AI时代</span> → <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">AI 时代</span>）、中文语境下的半角逗号句号自动转全角。这种细节读者说不出来，但一眼就能感觉到"这篇排版是做过功课的"。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">第四，输出自检。</span> 每次生成完，脚本会自己检查一遍：有没有残留 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;div&gt;</span>、有没有哪个段落忘了带 style、图片有没有加 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">max-width:100%</span>。不通过就报错，而不是等我贴进公众号才发现排版崩了。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">这一点我觉得比任何花哨样式都重要——<span style="font-weight:bold; color:#D94F2B;">能自己验错的工具，才敢交给别人用</span>。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#D94F2B; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #E4572E;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">04</span>踩过的坑，比做出来的功能更值钱</h2>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">技能不是一次写对的，中间有三个坑我印象特别深。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">坑一：正则把每个汉字后面都插了一个问号。</span></p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">我给"半角标点转全角"写规则时用了 raw f-string，结果 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">\\?</span> 在 raw 字符串里是两个反斜杠，正则把它读成了"零个或一个反斜杠"，于是每个汉字后面都被塞进一个 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">？</span>。第一版输出打开是这样的：<span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">我？？用？ AI ？写？？了</span>。我盯着屏幕笑了半分钟，然后老老实实换成 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">re.escape()</span>。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">这件事教我的不是正则，是<span style="font-weight:bold; color:#D94F2B;">中间产物一定要打开看一眼</span>。只看"运行成功"四个字，等于什么都没验证。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">坑二：目录里的序号重复了一遍。</span></p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">我先生成了标题序号（01、02），再生成目录，目录直接抓取标题文本，于是一条目录变成 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">01　01 排版这件小事</span>。修法很简单，把目录生成挪到编号之前，但发现它花了我二十分钟——因为我在错误的方向上找了很久。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;"><span style="font-weight:bold; color:#D94F2B;">坑三：starter kit 自带的 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">nl2br</span> 把行距毁了。</span></p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">原版转换器把所有换行都转成 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">&lt;br&gt;</span>，Markdown 里一个回车就变成一行空行，段落间距忽大忽小。中文长文对行距极其敏感，我干脆去掉这个扩展，改成严格的"空行分段"。<span style="font-weight:bold; color:#D94F2B;">抄别人的工具，也要敢删别人的东西。</span></p>
+<p style="background-color:#F5F0FF; border-left:3px solid #7C3AED; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#7C3AED; font-size:15px;">💬 我这轮最大的体会</span><br/>拿来主义不是把别人的代码跑通就完事，而是知道它每一行为什么这么写，然后在它错的地方下手改。删掉一个扩展，比加三个新功能更考验理解。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#D94F2B; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #E4572E;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">05</span>别人能不能直接用</h2>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">可以。这是我在做的时候最在意的一点：<span style="font-weight:bold; color:#D94F2B;">它不能只对我一个人有用</span>。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">技能是个普通文件夹，别人拿到之后只需要做两件事：把 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">--theme</span> 换成自己想要的配色，或者改 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">references/themes.md</span> 里的一行色值。不用改脚本，不用懂 Python。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">输入输出也说得清楚：给 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.md</span> 或 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.docx</span>，得到公众号 HTML；给一条命令，得到三个平台的格式。没有隐藏步骤，没有"这一步需要作者手动处理"。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">我还把三个测试样例放了进去：基础文章、callout 混排、Word 文档。任何人跑一遍 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">run_eval.py</span>，都能看到"输入是什么、输出是什么、检查项过不过"。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#D94F2B; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #E4572E;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">06</span>最后说点真心话</h2>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">做这个东西之前，我以为自己在做一个排版工具。做完之后我发现，我做的其实是<span style="font-weight:bold; color:#D94F2B;">一条内容生产线</span>。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">写作是生产，排版是加工，发布是出货。以前这三步全压在我一个人身上，每一步都要重新学一遍、错一遍。现在加工和出货这两步被固定成了流水线，我只需要保证原料——也就是内容——足够好。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">这也是我最近对 AI 最真实的一个感受：它最大的价值不是帮你写得更快，而是<span style="font-weight:bold; color:#D94F2B;">把那些重复的、规则的、错了就白干的环节，从你身上彻底拿走</span>。</p>
+<p style="font-size:16px; line-height:1.85; color:#3B424B; margin:14px 0; letter-spacing:0.02em;">一条命令，四十分钟变四秒。省下来的时间，我可以拿去写下一篇。</p>
+<p style="background-color:#ECFAF1; border-left:3px solid #1B9A59; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#1B9A59; font-size:15px;">🔧 想试试的话</span><br/>在评论区告诉我：你最想让哪一步自动化？排版、配图，还是选题？留言最多的那个，我下一篇就写它怎么做。</p>
+<p style="border:none; border-top:1px solid #E8E8E8; margin:26px 0;"/>
+<p style="font-size:13px; color:#8A9199; line-height:1.8; margin:32px 0 0 0; padding-top:14px; border-top:1px solid #ECECEC;">© 2026 刘衡慧　本文由 wechat-publisher-pro 技能生成，转载请注明作者与出处。</p>
+</body>
+</html>
